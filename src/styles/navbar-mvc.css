@@ -1,0 +1,323 @@
+/* =====================================================
+   NAVBAR - Estructura MVC (Model View Controller)
+   ===================================================== 
+   
+   MODELO (M): Variables CSS globales (en global.css)
+   - --nav-bg, --nav-ink, --nav-hover, etc.
+   
+   VISTA (V): Componentes CSS estructurados con BEM
+   - .navbar (contenedor principal)
+   - .navbar__* (elementos del navbar)
+   - .navbar--* (modificadores de estado)
+   
+   CONTROLADOR (C): Media queries y estados interactivos
+   - @media responsive
+   - :hover, :focus-visible, etc.
+   
+   ===================================================== */
+
+/* =====================================================
+   VISTA: Contenedor principal del navbar
+   ===================================================== */
+.navbar {
+  background: var(--nav-bg);
+  color: var(--nav-ink);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.10);
+  border-radius: 10px;
+
+  max-width: 1100px;
+  width: calc(100% - 20px);
+  margin: 10px auto;
+  padding: 10px 16px;
+
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 12px;
+}
+
+/* =====================================================
+   VISTA: Sección logo + buscador
+   ===================================================== */
+.navbar__brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  flex: 1;
+}
+
+.navbar__logo {
+  height: 44px;
+  width: auto;
+}
+
+/* =====================================================
+   VISTA: Buscador
+   ===================================================== */
+.navbar__search {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: clamp(200px, 40vw, 520px);
+  max-width: 100%;
+}
+
+.navbar__search-icon {
+  position: absolute;
+  left: 10px;
+  width: 18px;
+  height: 18px;
+  color: rgba(58, 42, 34, 0.65);
+  pointer-events: none;
+}
+
+.navbar__search-input {
+  width: 100%;
+  padding: 10px 12px 10px 38px;
+
+  background: var(--input-bg);
+  border: 1px solid var(--border);
+  border-right: none;
+  border-radius: 10px 0 0 10px;
+  outline: none;
+}
+
+.navbar__search-button {
+  height: 40px;
+  padding: 0 14px;
+  border-radius: 0 10px 10px 0;
+
+  background: var(--btn-bg);
+  color: #fff;
+  border: 1px solid rgba(0, 0, 0, 0.10);
+  cursor: pointer;
+}
+
+/* =====================================================
+   VISTA: Botón hamburguesa (solo móvil)
+   ===================================================== */
+.navbar__burger {
+  display: none;
+  margin-left: auto;
+
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.35);
+  color: var(--nav-ink);
+
+  cursor: pointer;
+  line-height: 1;
+  font-size: 22px;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* =====================================================
+   VISTA: Menú de navegación
+   ===================================================== */
+.navbar__menu {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+}
+
+.navbar__list {
+  list-style: none;
+  display: flex;
+  gap: 10px;
+  padding: 0;
+  margin: 0;
+}
+
+.navbar__item {
+  display: flex;
+}
+
+/* =====================================================
+   VISTA: Elementos de navegación (iconos + etiquetas)
+   ===================================================== */
+.navbar__link {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--nav-ink);
+  text-decoration: none;
+  padding: 8px 10px;
+  border-radius: 8px;
+  transition: all 0.2s ease;
+  font-weight: 700;
+}
+
+.navbar__icon {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+}
+
+.navbar__label {
+  font-size: 10px;
+  font-weight: bold;
+  white-space: nowrap;
+  display: inline;
+}
+
+/* =====================================================
+   CONTROLADOR: Estados interactivos
+   ===================================================== */
+.navbar__link:hover {
+  background: var(--nav-hover);
+}
+
+.navbar__link:focus-visible,
+.navbar__search-input:focus-visible,
+.navbar__search-button:focus-visible,
+.navbar__burger:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.navbar__search-input:focus {
+  border-color: var(--focus);
+  box-shadow: var(--focus-ring);
+}
+
+.navbar__search-button:hover {
+  background: var(--btn-bg-hover);
+}
+
+/* =====================================================
+   VISTA: Badge (contador del carrito)
+   ===================================================== */
+.navbar__badge {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+
+  background: var(--primary);
+  color: white;
+  border-radius: 50%;
+  width: 22px;
+  height: 22px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+/* =====================================================
+   CONTROLADOR: RESPONSIVE (Escritorio ≥ 769px)
+   ===================================================== */
+@media (min-width: 769px) {
+  .navbar__link {
+    flex-direction: column;
+    gap: 4px;
+    padding: 8px 10px;
+  }
+
+  .navbar__label {
+    font-size: 10px;
+    font-weight: bold;
+  }
+}
+
+/* =====================================================
+   CONTROLADOR: RESPONSIVE (Móvil ≤ 768px)
+   ===================================================== */
+@media (max-width: 768px) {
+  .navbar {
+    justify-content: center;
+    align-items: center;
+    align-content: center;
+    flex-wrap: wrap;
+    padding: 10px 12px;
+  }
+
+  .navbar__brand {
+    width: 100%;
+  }
+
+  .navbar__search {
+    width: 100%;
+  }
+
+  /* Mostrar hamburguesa en móvil */
+  .navbar__burger {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-left: 0;
+  }
+
+  /* Menú como cortina (acordeón) */
+  .navbar__menu {
+    width: 100%;
+    margin-left: 0;
+
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+
+    border-top: 1px solid var(--border);
+
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden;
+    transform: translateY(-6px);
+    transition: max-height 280ms ease, opacity 200ms ease, transform 200ms ease;
+
+    padding-top: 0;
+    margin-top: 0;
+  }
+
+  /* Estado abierto del menú */
+  .navbar--open .navbar__menu {
+    max-height: 520px;
+    opacity: 1;
+    transform: translateY(0);
+    padding-top: 10px;
+    margin-top: 10px;
+  }
+
+  /* Items en columna en móvil */
+  .navbar__list {
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .navbar__item {
+    width: 100%;
+  }
+
+  .navbar__link {
+    flex-direction: row;
+    gap: 8px;
+    padding: 12px 10px;
+    width: 100%;
+  }
+
+  .navbar__label {
+    font-size: 14px;
+    display: inline;
+  }
+}
+
+/* =====================================================
+   CONTROLADOR: Preferencias de movimiento reducido
+   ===================================================== */
+@media (prefers-reduced-motion: reduce) {
+  .navbar__menu {
+    transition: none;
+  }
+}
